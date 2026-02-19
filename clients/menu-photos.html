@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ars Pizza | Menu en Images</title>
+    <meta name="description" content="Découvrez le menu Ars Pizza en images.">
+    <meta name="theme-color" content="#C41E1E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --red: #C41E1E;
+            --red-light: #E63939;
+            --black: #101010;
+            --white: #ffffff;
+            --muted: rgba(255, 255, 255, 0.74);
+            --card: rgba(255, 255, 255, 0.08);
+            --ring: rgba(255, 255, 255, 0.17);
+            --smooth: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--white);
+            background:
+                radial-gradient(circle at 14% 10%, rgba(230, 57, 57, 0.28), rgba(230, 57, 57, 0)),
+                radial-gradient(circle at 85% 86%, rgba(196, 30, 30, 0.24), rgba(196, 30, 30, 0)),
+                linear-gradient(180deg, #161616 0%, #0f0f0f 100%);
+        }
+
+        .shell {
+            width: min(1140px, 92vw);
+            margin: 0 auto;
+            padding: 1.2rem 0 2.4rem;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .logo {
+            color: var(--white);
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.45rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--red-light);
+        }
+
+        .back {
+            color: rgba(255, 255, 255, 0.88);
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.23);
+            padding: 0.45rem 0.9rem;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.82rem;
+            transition: transform 0.25s var(--smooth), border-color 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .back:hover {
+            transform: translateY(-1px);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .hero {
+            border: 1px solid var(--ring);
+            border-radius: 24px;
+            padding: clamp(1.3rem, 3.4vw, 2.3rem);
+            background:
+                radial-gradient(circle at 78% 12%, rgba(230, 57, 57, 0.24), rgba(230, 57, 57, 0)),
+                var(--card);
+            margin-bottom: 1.2rem;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.74rem;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            padding: 0.32rem 0.62rem;
+        }
+
+        .title {
+            margin-top: 0.75rem;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 1.06;
+        }
+
+        .title span {
+            color: var(--red-light);
+        }
+
+        .subtitle {
+            margin-top: 0.7rem;
+            color: var(--muted);
+            line-height: 1.55;
+            max-width: 62ch;
+        }
+
+        .gallery {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: 1fr;
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .frame {
+            border: 1px solid var(--ring);
+            border-radius: 18px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.06);
+            transition: transform 0.35s var(--smooth), border-color 0.35s ease;
+        }
+
+        .frame:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 255, 255, 0.42);
+        }
+
+        .frame-primary {
+            border-color: rgba(230, 57, 57, 0.5);
+            box-shadow: 0 26px 56px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(230, 57, 57, 0.2);
+            background:
+                radial-gradient(circle at 82% 10%, rgba(230, 57, 57, 0.26), rgba(230, 57, 57, 0)),
+                rgba(255, 255, 255, 0.08);
+        }
+
+        .frame-primary:hover {
+            transform: translateY(-8px) scale(1.003);
+            border-color: rgba(230, 57, 57, 0.75);
+        }
+
+        .menu-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            background: #191919;
+        }
+
+        .frame-caption {
+            padding: 0.75rem 0.85rem 0.9rem;
+        }
+
+        .frame-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .frame-note {
+            margin-top: 0.22rem;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.66);
+        }
+
+        .hint {
+            margin-top: 0.95rem;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.52);
+        }
+
+        @media (max-width: 760px) {
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="shell">
+        <header class="topbar">
+            <a href="index.html" class="logo">ARS <span>PIZZA</span></a>
+            <a href="index.html" class="back" aria-label="Retourner au site Ars Pizza">Retour au site</a>
+        </header>
+
+        <section class="hero">
+            <p class="tag">Menu Ars Pizza</p>
+            <h1 class="title">Le menu </h1>
+            <p class="subtitle">Retrouve ci-dessous le menu.</p>
+        </section>
+
+        <section class="gallery">
+            <article class="frame frame-primary">
+                <img
+                    class="menu-image"
+                    src="assets/menu-1.jpg"
+                    alt="Carte des pizzas Ars Pizza"
+                >
+                <div class="frame-caption">
+                    <p class="frame-title">Carte principale</p>
+                </div>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

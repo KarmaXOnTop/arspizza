@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ars Pizza | Pizzeria Artisanale à Ars-sur-Formans</title>
+    <meta name="description" content="Ars Pizza, votre pizzeria artisanale à Ars-sur-Formans. Pizzas fraîches préparées avec des ingrédients de qualité. Appelez le 07 44 81 89 43.">
+    <meta name="theme-color" content="#C41E1E">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Ars Pizza | Pizzeria Artisanale à Ars-sur-Formans">
+    <meta property="og:description" content="Pizzas artisanales préparées avec passion. Commandez au 07 44 81 89 43.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ========== RESET & BASE ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --red: #C41E1E;
+            --red-dark: #A01818;
+            --red-light: #E63939;
+            --black: #111111;
+            --black-light: #1A1A1A;
+            --white: #FFFFFF;
+            --off-white: #F9F5F0;
+            --gray: #888888;
+            --gray-light: #E0E0E0;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 12px 48px rgba(0, 0, 0, 0.18);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+            --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --glow-red: 0 10px 40px rgba(196, 30, 30, 0.35);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--black);
+            background: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 0 1.25rem;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        .nav.scrolled {
+            background: rgba(17, 17, 17, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--white);
+            letter-spacing: 1px;
+        }
+
+        .nav-logo span {
+            color: var(--red);
+        }
+
+        .nav-links {
+            display: none;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--red);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            display: none;
+            align-items: center;
+            gap: 0.38rem;
+            background: var(--red);
+            color: var(--white);
+            padding: 0.48rem 0.88rem;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            line-height: 1;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .nav-cta svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+
+        .nav-cta:hover {
+            background: var(--red-light);
+            transform: translateY(-1px);
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 26px;
+            height: 2.5px;
+            background: var(--white);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 85% 8%, rgba(230, 57, 57, 0.22) 0%, rgba(230, 57, 57, 0) 35%),
+                rgba(17, 17, 17, 0.98);
+            backdrop-filter: blur(20px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            clip-path: circle(0% at 92% 40px);
+            transition:
+                clip-path 0.75s var(--transition-smooth),
+                opacity 0.45s ease,
+                visibility 0.45s ease;
+        }
+
+        .mobile-menu.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            clip-path: circle(150% at 92% 40px);
+        }
+
+        .mobile-menu a {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 600;
+            transition:
+                transform 0.65s var(--transition-smooth),
+                opacity 0.45s ease,
+                filter 0.5s ease,
+                color 0.25s ease;
+            transform: translateY(20px);
+            opacity: 0;
+            filter: blur(6px);
+        }
+
+        .mobile-menu.active a {
+            transform: translateY(0);
+            opacity: 1;
+            filter: blur(0);
+        }
+
+        .mobile-menu a:nth-child(1) { transition-delay: 0.1s; }
+        .mobile-menu a:nth-child(2) { transition-delay: 0.15s; }
+        .mobile-menu a:nth-child(3) { transition-delay: 0.2s; }
+        .mobile-menu a:nth-child(4) { transition-delay: 0.25s; }
+
+        .mobile-menu a:hover {
+            color: var(--red-light);
+            transform: translateY(-2px);
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--black);
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            --pointer-x: 50%;
+            --pointer-y: 38%;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 80%, rgba(196, 30, 30, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(196, 30, 30, 0.1) 0%, transparent 60%),
+                linear-gradient(180deg, rgba(17,17,17,0.3) 0%, rgba(17,17,17,0.6) 50%, rgba(17,17,17,0.9) 100%);
+            z-index: 2;
+        }
+
+        .hero-spotlight {
+            position: absolute;
+            inset: -20%;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at var(--pointer-x) var(--pointer-y), rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 38%);
+            mix-blend-mode: screen;
+            animation: spotlightPulse 8s ease-in-out infinite;
+        }
+
+        /* Animated pizza pattern */
+        .hero-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.06;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            z-index: 1;
+            animation: driftPattern 22s linear infinite;
+            will-change: transform;
+        }
+
+        /* Floating decorative elements */
+        .hero-float {
+            position: absolute;
+            border-radius: 50%;
+            z-index: 1;
+            --float-x: 0px;
+            --float-y: 0px;
+            animation: float 9s ease-in-out infinite;
+            filter: blur(2px);
+            will-change: transform;
+        }
+
+        .hero-float.float-1 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(196, 30, 30, 0.08), transparent);
+            top: 10%;
+            right: -5%;
+            animation-delay: 0s;
+        }
+
+        .hero-float.float-2 {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(196, 30, 30, 0.06), transparent);
+            bottom: 20%;
+            left: -3%;
+            animation-delay: -2s;
+        }
+
+        .hero-float.float-3 {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.03), transparent);
+            top: 40%;
+            left: 60%;
+            animation-delay: -4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate3d(var(--float-x), var(--float-y), 0) scale(1); }
+            50% { transform: translate3d(var(--float-x), calc(var(--float-y) - 20px), 0) scale(1.06); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 2rem 1.5rem;
+            max-width: 700px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(196, 30, 30, 0.15);
+            border: 1px solid rgba(196, 30, 30, 0.3);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            color: var(--red-light);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 0.8s var(--transition-snappy) both;
+        }
+
+        .hero-badge svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 900;
+            color: var(--white);
+            line-height: 1;
+            margin-bottom: 0.3rem;
+            animation: fadeInUp 0.8s var(--transition-snappy) 0.1s both;
+            text-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .hero-title span {
+            display: block;
+            background: linear-gradient(135deg, var(--red), var(--red-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 180% 180%;
+            animation: gradientShift 7s ease-in-out infinite;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 3vw, 1.35rem);
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 400;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s var(--transition-snappy) 0.2s both;
+            line-height: 1.5;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            animation: fadeInUp 0.8s var(--transition-snappy) 0.3s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition:
+                transform 0.45s var(--spring),
+                box-shadow 0.45s var(--transition-snappy),
+                background-color 0.35s ease,
+                border-color 0.35s ease;
+            border: none;
+            font-family: inherit;
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            inset: -120% 35%;
+            background: linear-gradient(120deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0));
+            transform: translateX(-120%) rotate(12deg);
+            transition: transform 0.8s var(--transition-smooth);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .btn:hover::before {
+            transform: translateX(120%) rotate(12deg);
+        }
+
+        .btn svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .btn-primary {
+            background: var(--red);
+            color: var(--white);
+            box-shadow: var(--glow-red);
+        }
+
+        .btn-primary:hover {
+            background: var(--red-light);
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 16px 40px rgba(196, 30, 30, 0.45);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: rgba(255, 255, 255, 0.35);
+            transform: translateY(-4px);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            animation: bounce 2s ease infinite;
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .hero-scroll:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.45);
+        }
+
+        .hero-scroll svg {
+            width: 28px;
+            height: 28px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-8px); }
+            60% { transform: translateX(-50%) translateY(-4px); }
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes driftPattern {
+            0% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(-22px, -16px, 0); }
+            100% { transform: translate3d(0, 0, 0); }
+        }
+
+        @keyframes spotlightPulse {
+            0%, 100% { opacity: 0.75; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== SECTIONS GLOBAL ========== */
+        .section {
+            padding: 5rem 1.5rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--red);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-label::before,
+        .section-label::after {
+            content: '';
+            width: 20px;
+            height: 1.5px;
+            background: var(--red);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            color: var(--black);
+            line-height: 1.2;
+        }
+
+        .section-title span {
+            color: var(--red);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* ========== ABOUT ========== */
+        .about {
+            background: var(--off-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--red), var(--red-light), var(--red));
+        }
+
+        .about-grid {
+            display: grid;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: #444;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+            margin-top: 2rem;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.45s var(--spring), box-shadow 0.45s var(--transition-snappy);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-feature::before {
+            content: '';
+            position: absolute;
+            inset: -120% 45%;
+            background: linear-gradient(120deg, rgba(196, 30, 30, 0), rgba(196, 30, 30, 0.18), rgba(196, 30, 30, 0));
+            transform: translateX(-140%) rotate(14deg);
+            transition: transform 0.9s var(--transition-smooth);
+            pointer-events: none;
+        }
+
+        .about-feature:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+        }
+
+        .about-feature:hover::before {
+            transform: translateX(140%) rotate(14deg);
+        }
+
+        .about-feature-icon {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            background: linear-gradient(135deg, var(--red), var(--red-dark));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: transform 0.45s var(--spring), box-shadow 0.45s ease;
+        }
+
+        .about-feature:hover .about-feature-icon {
+            transform: translateY(-2px) rotate(-4deg) scale(1.06);
+            box-shadow: 0 12px 24px rgba(196, 30, 30, 0.28);
+        }
+
+        .about-feature-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .about-feature h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 0.25rem;
+        }
+
+        .about-feature p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* ========== MENU ========== */
+        .menu {
+            background: var(--black);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .menu .section-title {
+            color: var(--white);
+        }
+
+        .menu-card {
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--black-light);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.55s var(--spring), box-shadow 0.55s var(--transition-snappy), border-color 0.35s ease;
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--red), var(--red-light));
+        }
+
+        .menu-card::after {
+            content: '';
+            position: absolute;
+            inset: -35% -20%;
+            background: radial-gradient(circle at center, rgba(230, 57, 57, 0.28), rgba(230, 57, 57, 0));
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px) scale(1.015);
+            border-color: rgba(230, 57, 57, 0.4);
+            box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(230, 57, 57, 0.15);
+        }
+
+        .menu-card:hover::after {
+            opacity: 1;
+        }
+
+        .menu-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--red), var(--red-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 8px 32px rgba(196, 30, 30, 0.3);
+        }
+
+        .menu-icon svg {
+            width: 36px;
+            height: 36px;
+            color: var(--white);
+        }
+
+        .menu-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 0.75rem;
+        }
+
+        .menu-card p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .btn-menu {
+            background: var(--red);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: transform 0.45s var(--spring), box-shadow 0.45s var(--transition-snappy), background-color 0.3s ease;
+            box-shadow: var(--glow-red);
+        }
+
+        .btn-menu:hover {
+            background: var(--red-light);
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 16px 36px rgba(196, 30, 30, 0.5);
+        }
+
+        .btn-menu svg {
+            width: 20px;
+            height: 20px;
+            transition: var(--transition);
+        }
+
+        .btn-menu:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* ========== CONTACT ========== */
+        .contact {
+            background: var(--off-white);
+        }
+
+        .contact-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .contact-cards {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .contact-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.45s var(--spring), box-shadow 0.45s var(--transition-snappy);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            inset: -130% 50%;
+            background: linear-gradient(120deg, rgba(255, 255, 255, 0), rgba(196, 30, 30, 0.16), rgba(255, 255, 255, 0));
+            transform: translateX(-120%) rotate(12deg);
+            transition: transform 0.85s var(--transition-smooth);
+            pointer-events: none;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.14);
+        }
+
+        .contact-card:hover::before {
+            transform: translateX(130%) rotate(12deg);
+        }
+
+        .contact-card-icon {
+            width: 52px;
+            height: 52px;
+            min-width: 52px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: transform 0.45s var(--spring), box-shadow 0.45s ease;
+        }
+
+        .contact-card:hover .contact-card-icon {
+            transform: rotate(-5deg) scale(1.06);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-card-icon.phone {
+            background: linear-gradient(135deg, #22C55E, #16A34A);
+        }
+
+        .contact-card-icon.location {
+            background: linear-gradient(135deg, var(--red), var(--red-dark));
+        }
+
+        .contact-card-icon.facebook {
+            background: linear-gradient(135deg, #1877F2, #0C63D4);
+        }
+
+        .contact-card-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .contact-card-content h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 0.15rem;
+        }
+
+        .contact-card-content p {
+            font-size: 0.85rem;
+            color: var(--gray);
+            line-height: 1.4;
+        }
+
+        .contact-card-arrow {
+            margin-left: auto;
+            color: var(--gray-light);
+            transition: transform 0.35s var(--spring), color 0.3s ease;
+        }
+
+        .contact-card:hover .contact-card-arrow {
+            color: var(--red);
+            transform: translateX(3px);
+        }
+
+        .contact-card-arrow svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Map */
+        .map-wrapper {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 3px solid var(--white);
+            transition: transform 0.45s var(--spring), box-shadow 0.45s var(--transition-snappy);
+        }
+
+        .map-wrapper:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 44px rgba(0, 0, 0, 0.16);
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+            display: block;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--black);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 3rem 1.5rem 1.5rem;
+        }
+
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo span {
+            color: var(--red);
+        }
+
+        .footer-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-info a,
+        .footer-info p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.5);
+            transition: var(--transition);
+        }
+
+        .footer-info a:hover {
+            color: var(--red-light);
+        }
+
+        .footer-divider {
+            width: 60px;
+            height: 2px;
+            background: var(--red);
+            margin: 0 auto 1.5rem;
+            border-radius: 2px;
+        }
+
+        .footer-copy {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+            line-height: 1.6;
+        }
+
+        /* ========== SCROLL ANIMATIONS ========== */
+        .reveal {
+            --reveal-delay: 0ms;
+            --reveal-from-x: 0px;
+            --reveal-from-y: -86px;
+            --reveal-from-scale: 1.03;
+            opacity: 0;
+            transform: translate3d(var(--reveal-from-x), var(--reveal-from-y), 0) scale(var(--reveal-from-scale));
+            transition:
+                transform 0.78s var(--transition-smooth) var(--reveal-delay),
+                opacity 0.56s ease-out var(--reveal-delay);
+            will-change: transform, opacity;
+            backface-visibility: hidden;
+        }
+
+        .reveal[data-reveal="up"] {
+            --reveal-from-y: -108px;
+            --reveal-from-scale: 1.04;
+        }
+
+        .reveal[data-reveal="down"] {
+            --reveal-from-y: 108px;
+            --reveal-from-scale: 0.96;
+        }
+
+        .reveal[data-reveal="left"] {
+            --reveal-from-x: -92px;
+            --reveal-from-y: -16px;
+            --reveal-from-scale: 1.02;
+        }
+
+        .reveal[data-reveal="right"] {
+            --reveal-from-x: 92px;
+            --reveal-from-y: -16px;
+            --reveal-from-scale: 1.02;
+        }
+
+        .reveal[data-reveal="zoom"] {
+            --reveal-from-y: -38px;
+            --reveal-from-scale: 0.9;
+        }
+
+        .reveal-blur {
+            will-change: transform, opacity, filter;
+            filter: blur(8px);
+            transition:
+                transform 0.78s var(--transition-smooth) var(--reveal-delay),
+                opacity 0.56s ease-out var(--reveal-delay),
+                filter 0.74s ease var(--reveal-delay);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+
+        .reveal-blur.visible {
+            filter: blur(0);
+        }
+
+        /* ========== SCROLL TO TOP ========== */
+        .scroll-top {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            width: 48px;
+            height: 48px;
+            background: var(--red);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(24px) scale(0.85);
+            transition:
+                opacity 0.35s ease,
+                visibility 0.35s ease,
+                transform 0.45s var(--spring),
+                background-color 0.3s ease;
+            box-shadow: 0 4px 16px rgba(196, 30, 30, 0.4);
+            border: none;
+            isolation: isolate;
+        }
+
+        .scroll-top::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transform: scale(0.8);
+            opacity: 0;
+            transition: transform 0.35s ease, opacity 0.35s ease;
+            pointer-events: none;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .scroll-top:hover {
+            background: var(--red-light);
+            transform: translateY(-4px) scale(1.05);
+        }
+
+        .scroll-top:hover::before {
+            transform: scale(1.05);
+            opacity: 1;
+        }
+
+        .scroll-top svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (min-width: 640px) {
+            .hero-buttons {
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .contact-cards {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .section {
+                padding: 6rem 2rem;
+            }
+
+            .map-wrapper iframe {
+                height: 380px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .nav-inner {
+                gap: 1rem;
+            }
+
+            .hamburger {
+                display: none;
+            }
+
+            .nav-links {
+                display: flex;
+                gap: 1.35rem;
+            }
+
+            .nav-cta {
+                display: inline-flex;
+            }
+
+            .section {
+                padding: 7rem 2rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 4rem;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+                align-items: start;
+            }
+
+            .contact-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .map-wrapper iframe {
+                height: 100%;
+                min-height: 400px;
+            }
+        }
+
+        /* ========== ACCESSIBILITY ========== */
+        @media (prefers-reduced-motion: reduce) {
+            .mobile-menu {
+                clip-path: none !important;
+            }
+            .hero-spotlight {
+                display: none !important;
+            }
+            .hero-pattern,
+            .hero-float,
+            .hero-scroll {
+                animation: none !important;
+            }
+            .reveal {
+                --reveal-from-x: 0px !important;
+                --reveal-from-y: 20px !important;
+                --reveal-from-scale: 0.98 !important;
+                transition-duration: 0.4s !important;
+            }
+            .reveal-blur {
+                filter: none !important;
+            }
+            html { scroll-behavior: auto; }
+        }
+
+        /* Focus styles */
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--red);
+            outline-offset: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="nav" id="nav" role="navigation" aria-label="Navigation principale">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo" aria-label="Ars Pizza - Accueil">ARS <span>PIZZA</span></a>
+            <ul class="nav-links">
+                <li><a href="#about">À propos</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="appel.html" class="nav-cta" aria-label="Ouvrir la page d'appel Ars Pizza">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                07 44 81 89 43
+            </a>
+            <div class="hamburger" id="hamburger" aria-label="Ouvrir le menu" role="button" tabindex="0" aria-controls="mobileMenu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu mobile" aria-hidden="true">
+        <a href="#about" class="mobile-link">À propos</a>
+        <a href="#menu" class="mobile-link">Menu</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+        <a href="appel.html" class="mobile-link" style="color: var(--red);">📞 07 44 81 89 43</a>
+    </div>
+
+    <!-- ========== HERO ========== -->
+    <header class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="hero-spotlight"></div>
+            <div class="hero-pattern"></div>
+            <div class="hero-float float-1" data-depth="14"></div>
+            <div class="hero-float float-2" data-depth="-11"></div>
+            <div class="hero-float float-3" data-depth="9"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                Pizzeria Artisanale
+            </div>
+            <h1 class="hero-title">
+                ARS <span>PIZZA</span>
+            </h1>
+            <p class="hero-subtitle">Des pizzas artisanales préparées avec passion<br>à Ars-sur-Formans</p>
+            <div class="hero-buttons">
+                <a href="appel.html" class="btn btn-primary" aria-label="Ouvrir la page d'appel Ars Pizza">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    Appeler maintenant
+                </a>
+                <a href="https://www.google.com/maps/place/ARS+PIZZA/@45.9907678,4.821007" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" aria-label="Voir l'itinéraire vers Ars Pizza">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    Itinéraire
+                </a>
+            </div>
+        </div>
+        <a href="#about" class="hero-scroll" aria-label="Défiler vers le bas">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+    </header>
+
+    <!-- ========== À PROPOS ========== -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="about-grid" data-stagger>
+                <div class="about-text reveal reveal-blur" data-reveal="left">
+                    <div class="section-header" style="text-align:left;">
+                        <div class="section-label" style="justify-content:flex-start;">
+                            <span>Notre histoire</span>
+                        </div>
+                        <h2 class="section-title">Une pizza <span>authentique</span>, près de chez vous</h2>
+                    </div>
+                    <p>
+                        Chez <strong>Ars Pizza</strong>, nous croyons qu'une bonne pizza commence par de bons ingrédients. Installés au cœur d'Ars-sur-Formans, nous préparons chaque pizza avec soin, en privilégiant la fraîcheur et la qualité.
+                    </p>
+                    <p>
+                        Notre pâte est pétrie chaque jour, nos garnitures sont sélectionnées avec attention, et chaque pizza est cuite pour offrir le meilleur à nos clients. Simple, honnête, savoureux — c'est notre façon de faire.
+                    </p>
+                </div>
+                <div class="about-features" data-stagger>
+                    <div class="about-feature reveal" data-reveal="zoom">
+                        <div class="about-feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <div>
+                            <h3>Ingrédients de qualité</h3>
+                            <p>Des produits frais et soigneusement choisis pour chaque recette.</p>
+                        </div>
+                    </div>
+                    <div class="about-feature reveal" data-reveal="zoom">
+                        <div class="about-feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <div>
+                            <h3>Préparation artisanale</h3>
+                            <p>Une pâte pétrie et étirée à la main, chaque jour.</p>
+                        </div>
+                    </div>
+                    <div class="about-feature reveal" data-reveal="zoom">
+                        <div class="about-feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        </div>
+                        <div>
+                            <h3>Commerce de proximité</h3>
+                            <p>Une pizzeria locale, au service de votre quartier.</p>
+                        </div>
+                    </div>
+                    <div class="about-feature reveal" data-reveal="zoom">
+                        <div class="about-feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </div>
+                        <div>
+                            <h3>Savoir-faire reconnu</h3>
+                            <p>La confiance de nos clients, notre meilleure récompense.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== MENU ========== -->
+    <section class="section menu" id="menu">
+        <div class="container">
+            <div class="section-header reveal reveal-blur" data-reveal="up">
+                <div class="section-label" style="color: var(--red-light);">
+                    <span>Nos pizzas</span>
+                </div>
+                <h2 class="section-title">Découvrez notre <span>carte</span></h2>
+            </div>
+            <div class="menu-card reveal reveal-blur" data-reveal="zoom">
+                <div class="menu-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2l1 18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2l1-18"/><path d="M8 6V4a4 4 0 0 1 8 0v2"/></svg>
+                </div>
+                <h3>Notre Menu Complet</h3>
+                <p>Retrouvez toutes nos pizzas, entrées et boissons. Classiques incontournables et créations maison, il y en a pour tous les goûts.</p>
+                <a href="menu-photos.html" class="btn-menu" aria-label="Voir le menu en images d'Ars Pizza">
+                    Voir le menu
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-header reveal reveal-blur" data-reveal="up">
+                <div class="section-label">
+                    <span>Nous trouver</span>
+                </div>
+                <h2 class="section-title">Contact & <span>Accès</span></h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-cards" data-stagger>
+                    <!-- Téléphone -->
+                    <a href="appel.html" class="contact-card reveal" data-reveal="left" aria-label="Ouvrir la page d'appel Ars Pizza">
+                        <div class="contact-card-icon phone">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        </div>
+                        <div class="contact-card-content">
+                            <h3>Téléphone</h3>
+                            <p>07 44 81 89 43</p>
+                        </div>
+                        <div class="contact-card-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                        </div>
+                    </a>
+
+                    <!-- Adresse -->
+                    <a href="https://www.google.com/maps/place/ARS+PIZZA/@45.9907678,4.821007" target="_blank" rel="noopener noreferrer" class="contact-card reveal" data-reveal="left" aria-label="Voir l'adresse sur Google Maps">
+                        <div class="contact-card-icon location">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <div class="contact-card-content">
+                            <h3>Adresse</h3>
+                            <p>247 Rue Jean Marie Vianney<br>01480 Ars-sur-Formans</p>
+                        </div>
+                        <div class="contact-card-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                        </div>
+                    </a>
+
+                    <!-- Facebook -->
+                    <a href="https://www.facebook.com/p/ARS-PIZZA-61565106421247/" target="_blank" rel="noopener noreferrer" class="contact-card reveal" data-reveal="left" aria-label="Suivre Ars Pizza sur Facebook">
+                        <div class="contact-card-icon facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </div>
+                        <div class="contact-card-content">
+                            <h3>Facebook</h3>
+                            <p>Suivez-nous sur Facebook</p>
+                        </div>
+                        <div class="contact-card-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Map -->
+                <div class="map-wrapper reveal reveal-blur" data-reveal="right">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2772.8!2d4.821007!3d45.9907678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47f4c1a1a1a1a1a1%3A0x0!2sARS+PIZZA!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Localisation Ars Pizza sur Google Maps">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-inner">
+            <div class="footer-logo">ARS <span>PIZZA</span></div>
+            <div class="footer-info">
+                <p>247 Rue Jean Marie Vianney, 01480 Ars-sur-Formans</p>
+                <a href="appel.html">📞 07 44 81 89 43</a>
+            </div>
+            <div class="footer-divider"></div>
+            <p class="footer-copy">
+                Entreprise locale – Tous droits réservés – 2026<br>
+                Ars Pizza
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scroll to top -->
+    <button class="scroll-top" id="scrollTop" aria-label="Retour en haut de page">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <script>
+        const nav = document.getElementById('nav');
+        const scrollTopBtn = document.getElementById('scrollTop');
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const revealElements = document.querySelectorAll('.reveal');
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // ========== NAVIGATION SCROLL ==========
+        function handleScroll() {
+            const scrollY = window.scrollY;
+
+            if (scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+
+            if (scrollY > 500) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        }
+
+        let scrollTicking = false;
+        window.addEventListener('scroll', () => {
+            if (scrollTicking) return;
+            scrollTicking = true;
+            requestAnimationFrame(() => {
+                handleScroll();
+                scrollTicking = false;
+            });
+        }, { passive: true });
+        handleScroll();
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ========== MOBILE MENU ==========
+        function setMenuState(isOpen) {
+            hamburger.classList.toggle('active', isOpen);
+            mobileMenu.classList.toggle('active', isOpen);
+            hamburger.setAttribute('aria-expanded', String(isOpen));
+            mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+            document.body.style.overflow = isOpen ? 'hidden' : '';
+        }
+
+        function toggleMenu() {
+            setMenuState(!mobileMenu.classList.contains('active'));
+        }
+
+        setMenuState(false);
+        hamburger.addEventListener('click', toggleMenu);
+        hamburger.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                toggleMenu();
+            }
+        });
+
+        mobileLinks.forEach((link) => {
+            link.addEventListener('click', () => setMenuState(false));
+        });
+
+        mobileMenu.addEventListener('click', (event) => {
+            if (event.target === mobileMenu) {
+                setMenuState(false);
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && mobileMenu.classList.contains('active')) {
+                setMenuState(false);
+            }
+        });
+
+        // ========== SCROLL REVEAL ==========
+        document.querySelectorAll('[data-stagger]').forEach((group) => {
+            const revealChildren = Array.from(group.children).filter((child) => child.classList.contains('reveal'));
+            revealChildren.forEach((item, index) => {
+                item.style.setProperty('--reveal-delay', `${index * 95}ms`);
+            });
+        });
+
+        if ('IntersectionObserver' in window) {
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        requestAnimationFrame(() => {
+                            entry.target.classList.add('visible');
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -8% 0px'
+            });
+
+            requestAnimationFrame(() => {
+                revealElements.forEach((element) => revealObserver.observe(element));
+            });
+        } else {
+            revealElements.forEach((element) => element.classList.add('visible'));
+        }
+
+        // ========== HERO PARALLAX ==========
+        if (!prefersReducedMotion) {
+            const hero = document.getElementById('hero');
+            const heroBg = hero?.querySelector('.hero-bg');
+            const heroFloats = hero?.querySelectorAll('.hero-float') || [];
+
+            if (hero && heroBg && heroFloats.length) {
+                let targetX = 0;
+                let targetY = 0;
+                let currentX = 0;
+                let currentY = 0;
+                let heroFrame = null;
+
+                const renderHero = () => {
+                    currentX += (targetX - currentX) * 0.08;
+                    currentY += (targetY - currentY) * 0.08;
+
+                    heroBg.style.setProperty('--pointer-x', `${50 + currentX * 18}%`);
+                    heroBg.style.setProperty('--pointer-y', `${38 + currentY * 16}%`);
+
+                    heroFloats.forEach((item) => {
+                        const depth = Number(item.dataset.depth || 10);
+                        item.style.setProperty('--float-x', `${currentX * depth}px`);
+                        item.style.setProperty('--float-y', `${currentY * depth * 0.65}px`);
+                    });
+
+                    const isMoving =
+                        Math.abs(targetX - currentX) > 0.0015 ||
+                        Math.abs(targetY - currentY) > 0.0015;
+
+                    if (isMoving) {
+                        heroFrame = requestAnimationFrame(renderHero);
+                    } else {
+                        heroFrame = null;
+                    }
+                };
+
+                const requestHeroRender = () => {
+                    if (heroFrame === null) {
+                        heroFrame = requestAnimationFrame(renderHero);
+                    }
+                };
+
+                hero.addEventListener('pointermove', (event) => {
+                    const rect = hero.getBoundingClientRect();
+                    const relativeX = (event.clientX - rect.left) / rect.width - 0.5;
+                    const relativeY = (event.clientY - rect.top) / rect.height - 0.5;
+                    targetX = Math.max(-1, Math.min(1, relativeX * 2));
+                    targetY = Math.max(-1, Math.min(1, relativeY * 2));
+                    requestHeroRender();
+                });
+
+                hero.addEventListener('pointerleave', () => {
+                    targetX = 0;
+                    targetY = 0;
+                    requestHeroRender();
+                });
+            }
+        }
+
+        // ========== SMOOTH SCROLL FOR ANCHOR LINKS ==========
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+            anchor.addEventListener('click', function (event) {
+                const href = this.getAttribute('href');
+
+                if (!href || href === '#') {
+                    event.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    return;
+                }
+
+                const target = document.querySelector(href);
+                if (!target) return;
+
+                event.preventDefault();
+                const navHeight = nav ? nav.offsetHeight : 0;
+                const targetPosition = target.getBoundingClientRect().top + window.scrollY - navHeight;
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
